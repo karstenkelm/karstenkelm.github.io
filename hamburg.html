@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdfa">
+<meta name="description" content="An illustrated personal guide to Hamburg: the Elbe, historic neighborhoods, traditional pubs, restaurants, and memorable corners.">
+<title>Back to Hamburg — An illustrated field guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffdfa;--ink:#252525;--muted:#74716e;--line:#e6e2dd;--accent:#b34335;--panel:#f7f5f1}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:1500;background:var(--paper);min-height:86px;height:auto;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1080px)/2));font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.topbar .brand{font-family:Georgia,serif;font-size:20px;letter-spacing:-.035em;text-transform:none}
+.topbar .edition{color:var(--muted);font-weight:500}
+header{display:block;max-width:920px;margin:0 auto;padding:69px 22px 0;text-align:center}
+.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.7rem,8.2vw,6.7rem);font-weight:500;line-height:1.04;letter-spacing:-.055em;margin:17px 0 20px}
+h1 em{font-style:italic;font-weight:400}
+.subtitle{font-family:Georgia,serif;font-size:clamp(1.1rem,2.2vw,1.45rem);color:#5b5a57;line-height:1.47;max-width:690px;margin:0 auto 19px}
+.byline{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:17px 0;margin:28px auto 0;max-width:670px}
+.byline .dot{color:var(--accent)}
+.hero-photo{height:clamp(260px,45vw,510px);margin:0 auto;background:#d2d2d2 url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Astra_rotlicht.jpg") center 60% / cover no-repeat;max-width:1010px}
+.photo-caption{max-width:1010px;margin:0 auto;color:var(--muted);font-size:11px;padding:9px 16px;text-align:right}
+.article{max-width:690px;padding:0 20px;margin:52px auto 58px;font-family:Georgia,serif}
+.article h2{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:500;letter-spacing:-.03em}
+.article p{font-size:19px;line-height:1.76;margin:17px 0;color:#333}
+.article .dropcap:first-letter{float:left;font-size:65px;line-height:.8;padding:9px 9px 0 0;color:var(--accent)}
+.section-rule{height:1px;background:var(--line);max-width:1060px;margin:0 auto}
+.map-intro{text-align:center;padding:48px 20px 27px}
+.map-intro .eyebrow{margin-bottom:12px}
+.map-intro h2{font:400 clamp(2rem,4vw,3rem) Georgia,serif;letter-spacing:-.035em;margin:0 0 12px}
+.map-intro p{color:var(--muted);font-size:14px;line-height:1.65;max-width:580px;margin:auto}
+.bakery-shortcut{border:1px solid #986f4c;background:#986f4c;color:#fff;font:600 13px/1.3 'DM Sans',sans-serif;border-radius:4px;padding:12px 19px;margin-top:10px;cursor:pointer}
+.bakery-shortcut:hover,.bakery-shortcut:focus-visible{background:#775334;border-color:#775334}
+main{max-width:1250px;margin:auto;display:grid;grid-template-columns:320px minmax(0,1fr);height:min(720px,75vh);min-height:540px;border:1px solid var(--line)}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid var(--line)}
+.controls{padding:20px 18px 13px;border-bottom:1px solid var(--line)}
+.controls h2{font:400 26px Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+label.eyebrow{display:block;font-size:10px;margin-bottom:8px}
+input[type=search]{border:1px solid #c8c6c2;background:#fff;color:var(--ink);padding:13px;width:100%;border-radius:3px;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.filter{min-height:36px;padding:7px 11px;font-size:12px;border:1px solid #c8c5c0;border-radius:3px;background:#fff;color:#444}
+.filter.active{background:var(--accent);color:white;border-color:var(--accent)}
+.count{font-size:12px;color:var(--muted)}
+.place-list{overflow-y:auto;flex:1;padding:0 12px}
+.place{text-align:left;display:block;width:100%;padding:16px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink)}
+.place:hover,.place:focus{background:var(--panel)}
+.place strong{display:block;font:500 18px Georgia,serif}
+.place small{display:block;color:var(--accent);font-size:11px;margin-top:5px}
+.place .desc{display:block;color:#696967;line-height:1.5;margin-top:7px;font-size:12px}
+.mapwrap{position:relative;min-width:0;background:#e5e9e4}
+#map{height:100%;width:100%;display:block;border:0}
+.map-notice{position:absolute;left:12px;bottom:15px;background:#fffcf0ed;color:#555;padding:8px 10px;max-width:215px;font-size:11px;border:1px solid #ddd5c9;pointer-events:none}
+footer{max-width:1020px;margin:70px auto 0;padding:32px 22px 44px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.mobile-toggle,.sheet-close{display:none}
+@media(max-width:760px){
+ .topbar{height:51px;padding:0 17px}.topbar .brand{font-size:19px}.topbar .edition{font-size:10px}
+ header{padding:38px 18px 0}
+ h1{font-size:clamp(2.75rem,11vw,4.2rem);margin:12px 0 17px}
+ .subtitle{font-size:17px}
+ .byline{margin-top:22px}
+ .hero-photo{height:320px;background-position:center 62%}
+ .article{margin:30px auto 45px;padding:0 22px}
+ .article p{font-size:18px;line-height:1.68}
+ .article .dropcap:first-letter{font-size:54px}
+ .map-intro{padding:36px 18px 20px}
+ main{display:block;height:70dvh;min-height:440px;position:relative;border-left:0;border-right:0}
+ .mapwrap{height:100%}
+ aside{position:fixed;z-index:1100;bottom:0;left:0;right:0;top:auto;height:min(75dvh,700px);visibility:hidden;transform:translateY(105%);transition:transform .24s ease;border:1px solid var(--line);border-radius:13px 13px 0 0;box-shadow:0 -8px 42px #0004;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+ body.sheet-open aside{visibility:visible;transform:translateY(0)}
+ .controls{padding:17px 15px 11px}
+ .controls h2{padding-right:56px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filter{flex-shrink:0;min-height:44px;font-size:13px}
+ .place-list{min-height:0;-webkit-overflow-scrolling:touch}
+ .place{min-height:75px}
+ .mobile-toggle{position:fixed;z-index:900;display:flex;align-items:center;justify-content:center;gap:9px;right:14px;bottom:calc(19px + env(safe-area-inset-bottom));border:0;border-radius:4px;background:var(--accent);color:white;box-shadow:0 4px 16px #0005;padding:0 22px;min-height:52px;font-weight:650}
+ .sheet-close{display:flex;position:absolute;right:14px;top:13px;width:44px;height:44px;align-items:center;justify-content:center;background:#f2efeb;border:1px solid var(--line);color:var(--ink);border-radius:3px;font-size:24px}
+ body.sheet-open .mobile-toggle{display:none}
+ .map-notice{bottom:14px;font-size:10px;max-width:195px}
+ footer{margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+.language-switch{display:flex;gap:3px;border:1px solid var(--line);padding:3px;border-radius:5px;margin-left:12px}.language-switch button{display:inline-flex;align-items:center;justify-content:center;gap:0;padding:5px;border:0;background:transparent;border-radius:3px;color:#5b5b5b;font-size:12px;font-weight:700;padding:7px 9px;min-width:38px}.language-switch button[aria-pressed="true"]{background:var(--ink);color:white}.topbar{gap:8px}.language-switch .flag{width:84px;height:60px;object-fit:contain;display:block}.topbar .edition{margin-left:auto}@media(max-width:760px){.topbar .edition{display:none}.language-switch button{min-height:60px;min-width:84px}.language-switch .flag{width:72px;height:52px}.topbar{min-height:78px;height:auto;padding:4px 10px}}
+.live-conditions{display:flex;align-items:center;gap:12px;margin-left:auto;letter-spacing:0;text-transform:none}
+.clock-chip,.weather-chip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.chip-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.clock-chip time{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+.weather-chip strong{font-size:15px;font-weight:650;white-space:nowrap}
+.topbar .edition{display:none}
+.photo-caption a{color:var(--muted)}
+@media(max-width:850px){.topbar{padding:5px 12px;gap:8px}.live-conditions{gap:7px}.clock-chip,.weather-chip{padding-left:7px}.clock-chip time{font-size:17px}.weather-chip strong{font-size:13px}.chip-label{font-size:9px}}
+@media(max-width:600px){.topbar{flex-wrap:wrap;justify-content:space-between;padding:6px 10px 8px;row-gap:5px}.topbar .brand{font-size:18px}.language-switch{margin-left:auto!important}.language-switch .flag{width:54px;height:38px}.language-switch button{min-width:54px!important;min-height:40px!important;padding:3px!important}.live-conditions{order:3;width:100%;margin:0;justify-content:space-around;border-top:1px solid var(--line);padding-top:5px}.clock-chip,.weather-chip{min-width:0;padding-left:8px}.clock-chip time{font-size:18px}.weather-chip strong{font-size:12px}}
+
+/* Editorial dashboard typography and weather pictograms */
+
+.topbar{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif}
+.clock-chip time{font-family:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:23px;letter-spacing:-.045em;color:#202a34;font-feature-settings:"tnum" 1}
+.clock-chip{gap:5px}
+.chip-label{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.08em}
+.weather-reading{display:flex;align-items:center;gap:9px}
+.weather-symbol{font-family:system-ui,sans-serif;font-size:29px;line-height:1;color:#b34335;min-width:29px;text-align:center}
+.weather-chip strong{font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;line-height:1.2;white-space:normal;max-width:170px}
+@media(max-width:850px){.clock-chip time{font-size:19px}.weather-symbol{font-size:24px;min-width:24px}.weather-chip strong{font-size:12px}}
+@media(max-width:600px){.live-conditions{justify-content:space-between}.clock-chip time{font-size:18px}.weather-reading{gap:4px}.weather-symbol{font-size:23px;min-width:22px}.weather-chip strong{font-size:11px;max-width:128px}}
+
+/* Quiet editorial language selector — no dark flag frames */
+.language-switch{border:0;background:transparent;border-radius:0;padding:0;gap:12px}
+.language-switch button{position:relative;background:transparent!important;color:var(--ink)!important;border:0;border-radius:0;padding:7px 4px 10px!important;min-width:0;opacity:.62;transition:opacity .18s ease,transform .18s ease}
+.language-switch button:hover{opacity:1;transform:translateY(-1px)}
+.language-switch button[aria-pressed="true"]{opacity:1}
+.language-switch button[aria-pressed="true"]::after{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:2px;border-radius:2px;background:var(--accent)}
+.language-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.language-switch .flag{filter:none;border:0;box-shadow:none}
+@media(max-width:600px){.language-switch{gap:5px}.language-switch button{padding:5px 2px 8px!important}}
+
+/* Two weather locations, flexible on iPhone */
+.live-conditions{flex-wrap:wrap;justify-content:flex-end}
+.weather-chip{max-width:212px}
+@media(max-width:700px){
+ .live-conditions{justify-content:space-between;gap:8px}
+ .weather-chip{max-width:48%;flex:1 1 43%}
+ .weather-reading{align-items:flex-start}
+ .weather-chip strong{max-width:none}
+}
+
+/* Mobile masthead: two compact rows of clocks and conditions */
+@media (max-width:600px) {
+  .topbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:12px;
+    row-gap:9px;
+    padding:10px 15px 12px;
+    min-height:0;
+    height:auto;
+  }
+  .topbar .brand {
+    font-size:23px;
+    line-height:1.15;
+    min-width:0;
+    white-space:nowrap;
+  }
+  .topbar .edition { display:none; }
+  .topbar .language-switch {
+    grid-column:2;
+    grid-row:1;
+    margin:0 !important;
+    gap:5px;
+    align-self:center;
+  }
+  .language-switch .flag {width:48px;height:34px;}
+  .language-switch button {min-width:0 !important;min-height:0 !important;padding:3px 2px 9px !important;}
+  .live-conditions {
+    grid-column:1 / -1;
+    grid-row:2;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    margin:0;
+    padding:10px 0 0;
+    gap:0;
+    justify-content:stretch;
+    border-top:1px solid var(--line);
+  }
+  .clock-chip,.weather-chip {
+    display:flex;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    padding:7px 10px;
+    margin:0;
+    border-left:0;
+    white-space:normal;
+    gap:5px;
+    flex:none;
+  }
+  .clock-chip:nth-child(1),.weather-chip:nth-child(3) {
+    padding-left:0;
+    border-right:1px solid var(--line);
+  }
+  .clock-chip:nth-child(2),.weather-chip:nth-child(4) {padding-left:14px;}
+  .clock-chip {border-bottom:1px solid var(--line);padding-bottom:11px;}
+  .weather-chip {padding-top:12px;}
+  .chip-label {font-size:10px;letter-spacing:.055em;line-height:1.2;}
+  .clock-chip time {font-size:20px;letter-spacing:-.04em;white-space:nowrap;}
+  .weather-reading {display:flex;align-items:center;gap:7px;min-width:0;}
+  .weather-symbol {font-size:21px;min-width:24px;}
+  .weather-chip strong {font-size:11px;line-height:1.4;max-width:none;overflow-wrap:break-word;}
+}
+@media (max-width:350px) {
+  .topbar .brand {font-size:20px;}
+  .language-switch .flag {width:40px;height:30px;}
+  .clock-chip time {font-size:18px;}
+  .weather-chip strong {font-size:10px;}
+}
+.hero-photo{background-image:url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Typical_Hamburg_weather.jpg");background-position:center 55%;background-size:cover;background-repeat:no-repeat}
+.intro-rule{max-width:670px;margin:28px auto 0;border-top:1px solid #b8b8b8}@media(max-width:760px){.intro-rule{margin-top:22px}}
+header h1{white-space:nowrap;font-size:clamp(1.85rem,7vw,5.25rem)}
+header h1 em{font-size:inherit}
+.hamburg-crest{display:block;width:132px;height:auto;max-height:123px;object-fit:contain;margin:0 auto 18px}@media(max-width:760px){.hamburg-crest{width:96px;max-height:90px;margin-bottom:14px}}
+
+/* Compact Schietwetter banner */
+.sponsor-kicker{font:600 9px/1.25 'DM Sans',sans-serif;color:#777;letter-spacing:.07em;text-transform:uppercase}
+.weather-sponsor{max-width:770px;margin:24px auto 0;padding:0 20px}
+.weather-sponsor-inner{border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5;display:flex;align-items:center;gap:18px;padding:9px 12px;min-height:84px}
+.weather-sponsor-mark{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:74px;height:58px;background:#dce7ea;color:#456b7b;font-size:35px}
+.weather-sponsor-copy{min-width:0;flex:1}.weather-sponsor-title{white-space:pre-line;font:700 clamp(14px,2.2vw,18px)/1.2 'DM Sans',sans-serif;color:#283e4c;margin:3px 0}
+.weather-sponsor-text{font:12px/1.3 'DM Sans',sans-serif;margin:0;color:#464646}
+.weather-sponsor-price{text-align:right;flex-shrink:0;font:700 19px 'DM Sans',sans-serif;color:#252525}
+.weather-sponsor-price small{display:block;font:10px/1.2 'DM Sans',sans-serif;color:#777}
+/* Full-size antique academic institute advertisement */
+.institute-feature{max-width:790px;margin:65px auto 70px;padding:0 20px}
+.institute-frame{border:2px solid #48453d;outline:1px solid #b7ae98;outline-offset:-9px;background:#f5f0e4;padding:34px 42px 30px;text-align:center;color:#302e28;font-family:Georgia,"Times New Roman",serif;box-shadow:0 3px 0 #e1d9c8}
+.institute-label{font:700 10px/1.5 'DM Sans',sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#6d6558}
+.institute-seal{display:inline-flex;align-items:center;justify-content:center;margin:18px auto 12px;border:2px double #665d4c;border-radius:50%;width:85px;height:85px;font:500 36px/1 Georgia,serif;color:#695e4d}
+.institute-name{font:700 11px/1.6 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.13em;max-width:440px;margin:0 auto}
+.institute-frame h2{font:500 clamp(30px,5vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:23px 0 6px}
+.institute-subhead{font:italic 24px/1.35 Georgia,serif;margin:0 0 21px}
+.institute-rule{width:90px;border:0;border-top:1px solid #867b67;margin:21px auto}
+.institute-copy{white-space:pre-line;font:17px/1.65 Georgia,serif;max-width:565px;margin:0 auto}
+.institute-course{font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;margin:25px 0 7px}
+.institute-punchline{font:500 clamp(23px,4vw,33px)/1.3 Georgia,serif;margin:0 0 7px}
+.institute-detail{font:15px/1.6 Georgia,serif;margin:0 auto;max-width:520px}
+.institute-exam{font:15px/1.65 Georgia,serif;max-width:560px;margin:0 auto}
+.institute-motto{font:italic clamp(19px,2.2vw,25px)/1.45 Georgia,serif;letter-spacing:.07em;margin:19px 0 4px}
+.institute-translation{font:italic clamp(19px,2.2vw,25px)/1.45 Georgia,serif;color:#6d6558;margin:0 auto 9px}
+@media(max-width:600px){.weather-sponsor-inner{gap:10px;padding:9px 5px}.weather-sponsor-mark{width:46px;height:58px;font-size:26px}.weather-sponsor-price{font-size:15px}.weather-sponsor-text{font-size:11px}.institute-frame{padding:26px 23px}.institute-feature{margin:43px auto 52px}.institute-copy{font-size:16px}.institute-subhead{font-size:22px}}
+
+/* Three-column editorial landing; full interactive map remains below */
+.magazine-grid{max-width:1320px;margin:28px auto 38px;padding:0 22px;display:grid;grid-template-columns:minmax(210px,0.78fr) minmax(0,1.65fr) minmax(210px,0.83fr);gap:23px;align-items:start}
+.magazine-grid>*{min-width:0}
+.magazine-center .hero-photo{width:100%;height:clamp(245px,28vw,405px);max-width:none}
+.magazine-center .article{max-width:none;margin:0;padding:21px 5px 0}
+.magazine-center .article h2{margin:8px 0 12px;font-size:clamp(25px,2.6vw,33px)}
+.magazine-center .article p{font-size:16px;line-height:1.65;margin:11px 0}
+.magazine-center .article .dropcap:first-letter{font-size:54px}
+.magazine-left,.magazine-right{border-top:1px solid var(--line);padding-top:15px}
+.magazine-left .weather-sponsor{padding:0;margin:0;max-width:none}
+.magazine-left .weather-sponsor-inner{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;min-height:0;border:1px solid #d9d9d9;background:#f4f6f6;padding:12px}
+.magazine-left .weather-sponsor-mark{width:48px;height:54px;font-size:25px;grid-row:span 2}
+.magazine-left .weather-sponsor-title{font-size:13px}
+.magazine-left .weather-sponsor-price{grid-column:2;text-align:left;font-size:16px}
+.magazine-left .weather-sponsor-price small{display:inline;margin-left:5px}
+.journal-note{padding:25px 5px 0;margin-top:23px;border-top:1px solid var(--line)}
+.journal-note h2,.magazine-teaser h2{font:400 25px/1.16 Georgia,serif;margin:10px 0}
+.journal-note p,.magazine-teaser p{color:#5c5a56;font-size:14px;line-height:1.65}
+.magazine-teaser{padding:3px 4px 24px}
+.magazine-teaser+.magazine-teaser{padding-top:22px;border-top:1px solid var(--line)}
+.magazine-teaser a{display:inline-block;font:700 11px/1.5 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;margin-top:9px}
+#hamburg-map{scroll-margin-top:115px}
+@media(max-width:1000px){.magazine-grid{grid-template-columns:minmax(190px,0.85fr) minmax(0,1.65fr);gap:20px}.magazine-right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}.magazine-teaser+.magazine-teaser{border-top:0;padding-top:3px}}
+@media(max-width:700px){.magazine-grid{display:flex;flex-direction:column;margin-top:20px;gap:22px;padding:0 18px}.magazine-center{order:0;width:100%}.magazine-left{order:1;width:100%}.magazine-right{order:2;width:100%;display:block}.magazine-center .hero-photo{height:280px}.magazine-center .article{padding:18px 2px 0}.magazine-left .weather-sponsor-inner{display:flex;align-items:center}.magazine-left .weather-sponsor-price{margin-left:auto}.journal-note{display:none}.magazine-teaser+.magazine-teaser{border-top:1px solid var(--line);padding-top:20px}}
+
+/* The entirely imaginary institute boutique */
+.institute-shop{max-width:1190px;margin:22px auto 80px;padding:0 22px}
+.shop-heading{border-top:1px solid var(--line);padding:34px 0 22px;display:flex;justify-content:space-between;align-items:end;gap:22px}
+.shop-heading h2{font:400 clamp(29px,4vw,43px)/1.1 Georgia,serif;margin:9px 0}
+.shop-heading p{color:var(--muted);max-width:510px;font-size:14px;line-height:1.55;margin:0}
+.shop-stamp{font:700 10px/1.5 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#81735b;border:1px solid #c9bdab;padding:9px 12px;transform:rotate(3deg);text-align:center}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shop-card{border:1px solid #e1dbd1;background:#fffefb;padding-bottom:17px}
+.shop-art{aspect-ratio:4/3;display:flex;justify-content:center;align-items:center;position:relative;flex-direction:column;gap:8px;overflow:hidden;background:#eae4d8;color:#302a26;text-align:center;padding:20px}
+.shop-art--shirt{background:radial-gradient(ellipse,#524e4a 0 36%,#393936 37% 59%,#ded7c9 60%);color:#f4e6c9}
+.shop-art--shirt:before{content:"";width:62%;height:74%;position:absolute;top:22%;background:#41413e;clip-path:polygon(20% 0,35% 0,40% 8%,60% 8%,65% 0,80% 0,100% 22%,83% 36%,83% 100%,17% 100%,17% 36%,0 22%);box-shadow:0 8px 24px #0003}
+.shop-art--shirt>*{z-index:1;max-width:155px}
+.shop-art--mug{background:#dce5e7}.shop-art--mug .shop-symbol{font-size:64px}
+.shop-art--certificate{background:#eee5d1}.shop-art--certificate .shop-symbol{font:44px Georgia,serif;border:3px double #8a765a;border-radius:50%;height:90px;width:90px;display:grid;place-items:center}
+.shop-symbol{font:700 clamp(20px,3vw,35px)/1.1 Georgia,serif}
+.shop-art small{font:600 10px/1.2 Georgia,serif;letter-spacing:.08em}
+.shop-info{padding:16px 17px 0}
+.shop-info h3{font:500 20px/1.15 Georgia,serif;margin:0 0 8px}
+.shop-info p{font-size:12px;line-height:1.5;color:#64615d;min-height:38px;margin:0 0 13px}
+.shop-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shop-bottom strong{font:700 17px 'DM Sans',sans-serif}
+.shop-bottom button{border:1px solid #383733;background:#fff;color:#333;padding:9px 11px;font:600 11px 'DM Sans',sans-serif}
+.shop-bottom button:hover{background:#32302c;color:white}
+.shop-message{margin:16px 0 0;font:italic 14px Georgia,serif;color:#665b4f;min-height:20px}
+@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.shop-grid{grid-template-columns:1fr}.shop-heading{display:block}.shop-stamp{display:inline-block;margin-top:18px}.shop-info p{min-height:0}}
+.institute-crest{display:block;width:min(260px,70%);height:auto;margin:22px auto 26px;border-radius:50%;mix-blend-mode:multiply}.shop-crest{display:block;width:min(165px,72%);height:auto;margin:0 auto;mix-blend-mode:multiply}@media(max-width:600px){.institute-crest{width:min(210px,78%);margin:18px auto 22px}}
+.merch-shirt{width:75%;height:87%;display:grid;place-items:center;clip-path:polygon(25% 0,40% 0,44% 7%,56% 7%,60% 0,75% 0,100% 19%,84% 38%,82% 100%,18% 100%,16% 38%,0 19%);color:#f2e6ce}.merch-shirt-print{text-align:center;font:700 19px/1.2 Georgia,serif;width:70%;padding-top:20px}.merch-shirt-print small{display:block;font:8px/1.4 Georgia,serif;margin-top:12px}
+.institute-crest,.shop-crest{object-fit:contain;aspect-ratio:1/1;font-size:0;color:transparent}
+.shop-photo{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.shop-photo[hidden]{display:none}.shop-art--mug{position:relative}.shop-art--mug .shop-symbol:not([hidden]){font-size:60px}
+.shop-art--shirt:has(.shop-photo){background:#e9e1d5}.shop-art--shirt:has(.shop-photo):before{display:none}.shop-art--shirt .shop-photo{z-index:2}.shop-art .shop-photo{object-fit:contain;background:#e9e1d5}
+.shop-art--shirt-photo{background-color:#4c3829;background-image:url("assets/shirts.png");background-repeat:no-repeat;background-size:205% auto;background-position:right top;padding:0}.shop-art--shirt-photo:before{display:none!important}.shop-art--shirt-photo>*{display:none}@media(max-width:540px){.shop-art--shirt-photo{background-size:205% auto}}
+
+/* English-only glossary popovers in the editorial introduction. */
+.glossary-term{font:inherit;color:inherit;border:0;border-bottom:1px dotted currentColor;background:none;padding:0;cursor:help;text-decoration:none}
+.glossary-term:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.glossary-popover{position:absolute;z-index:30;max-width:min(300px,calc(100vw - 32px));padding:13px 16px;background:var(--paper);border:1px solid #c7b9a6;box-shadow:0 8px 24px #0002;color:var(--ink);font:14px/1.5 'DM Sans',sans-serif;text-align:left;border-radius:4px}
+.glossary-popover strong{display:block;font-size:15px;margin-bottom:4px}
+.glossary-popover[hidden]{display:none}
+</style></head><body><nav aria-label="Main website" style="padding:10px 20px;border-bottom:1px solid #e6e2dd"><a href="index.html">← Karsten Kelm · Home</a></nav>
+<nav class="topbar" aria-label="Site heading"><span class="brand">Hamburg Notes</span><span class="edition" data-i18n="edition">A personal city journal · No. 01</span><div class="live-conditions" aria-label="Local times and weather in Hamburg and Thousand Oaks"><div class="clock-chip"><span class="chip-label">California</span><time id="california-clock">--:--</time></div><div class="clock-chip"><span class="chip-label">Hamburg</span><time id="hamburg-clock">--:--</time></div><div class="weather-chip" title="Current Thousand Oaks weather via Open-Meteo"><span class="chip-label" id="thousand-oaks-label">Thousand Oaks</span><div class="weather-reading"><span class="weather-symbol" id="thousand-oaks-symbol" aria-hidden="true">☁</span><strong id="thousand-oaks-weather" aria-live="polite">—</strong></div></div><div class="weather-chip" title="Current Hamburg weather via Open-Meteo"><span class="chip-label" id="hamburg-label">Hamburg</span><div class="weather-reading"><span class="weather-symbol" id="hamburg-symbol" aria-hidden="true">☁</span><strong id="hamburg-weather" aria-live="polite">—</strong></div></div></div><div class="language-switch" role="group" aria-label="Language / Sprache"><button type="button" id="lang-en" aria-pressed="true" aria-label="English"><img class="flag" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_California.svg" alt="" aria-hidden="true"></button><button type="button" id="lang-de" aria-pressed="false" aria-label="Deutsch"><img class="flag" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Hamburg.svg" alt="" aria-hidden="true"></button></div></nav>
+<header>
+<img class="hamburg-crest" src="assets/Wappen_der_Hamburgischen_Bürgerschaft.png" alt="Hamburg coat of arms" width="88" height="79" decoding="async">
+<div class="eyebrow" data-i18n="date">Hamburg · November 2026</div>
+<h1 data-i18n-html="title">Back to <em>Hamburg.</em></h1>
+<p class="subtitle" data-i18n="subtitle">Hamburg is where I began. California is where I've made my home. Returning to one doesn't diminish the other; it merely reminds me that a person can belong to two places, even if only one of them knows how to do shit weather properly.</p>
+
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<div class="magazine-grid">
+  <aside class="magazine-left" aria-label="Hamburg journal sidebar">
+    <aside class="weather-sponsor" aria-label="Humorous Hamburg feature"><div class="weather-sponsor-inner"><div class="weather-sponsor-mark" aria-hidden="true">☂</div><div class="weather-sponsor-copy"><div class="sponsor-kicker" data-i18n="rainAdLabel">Anzeige</div><div class="weather-sponsor-title" data-i18n="rainAdTitle">ORIGINAL HAMBURGER SCHIETWETTER®</div><p class="weather-sponsor-text" data-i18n="rainAdCopy">93 % Luftfeuchtigkeit. 0 % Begeisterung.</p></div><div class="weather-sponsor-price">€49,95<small data-i18n="rainAdPrice">pro feuchter Stunde</small></div></div></aside>
+    <section class="journal-note"><span class="eyebrow" data-i18n="journalEyebrow">FIELD NOTES</span><h2 data-i18n="journalHeading">Hamburg, without the checklist.</h2><p data-i18n="journalCopy">A personal collection of places, good and bad weather, and corners worth rediscovering.</p></section>
+  </aside>
+  <div class="magazine-center"><figure style="margin:0"><div class="hero-photo" role="img" aria-label="Astra Rotlicht bottle overlooking Hamburg harbor"></div></figure><article class="article">
+<h2 data-i18n="essayTitle">In defence of the familiar</h2>
+<p class="dropcap" data-i18n="essay1">Tourism has a way of turning a city into a list of approved accomplishments. One is expected to admire the monuments, take the photograph, and move along. I grew up in Hamburg and have spent many years in California; on returning, I find this programme singularly unappealing. Give me the Elbe in shit weather, a street with some age to it, a Fischbrötchen that requires both hands, and a Kneipe where nobody considers a stranger's arrival an event.</p>
+<p data-i18n="essay2">This map is an argument against the tyranny of the must-see. It includes old restaurants, Barmbek bars, cocktail rooms, secondhand bookshops and fragments of a city's history—some remembered, others still to be investigated. I make no claim that these are Hamburg's finest establishments. The point is to find out for myself, preferably without a queue or an influencer explaining what to feel.</p>
+</article></div>
+  <aside class="magazine-right" aria-label="Hamburg guide highlights">
+    <section class="magazine-teaser"><span class="eyebrow" data-i18n="mapEyebrow">My Hamburg map</span><h2 data-i18n="teaserMapHeading">Explore Hamburg</h2><p data-i18n="teaserMapCopy">Food, Kneipen, cocktails, the harbor, and a few overlooked streets.</p><a href="#hamburg-map" data-i18n="teaserMapLink">Explore the interactive map ↓</a></section>
+    <section class="magazine-teaser magazine-photos"><span class="eyebrow">KODAK MOMENTS</span><h2 data-i18n="teaserPhotoHeading">A city worth photographing</h2><p data-i18n="teaserPhotoCopy">27 photographic viewpoints: bridges, Fleete, industrial harbor scenes and historic architecture.</p><a href="#hamburg-map" id="kodak-jump" data-i18n="teaserPhotoLink">Explore Kodak Moments ↓</a></section>
+  </aside>
+</div>
+<div class="section-rule"></div>
+<section id="hamburg-map" class="map-intro" aria-label="Map introduction"><div class="eyebrow" data-i18n="mapEyebrow">My Hamburg map</div><h2 data-i18n="mapTitle">An entirely partial guide to Hamburg</h2><button id="bakeryShortcut" class="bakery-shortcut" type="button" data-i18n="bakeryShortcut">Show all 11 bakeries</button></section>
+<main>
+<button id="showPlaces" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="placesPanel">☰ <span data-i18n="explore">Explore places</span></button>
+<aside id="placesPanel" aria-label="Places and filters">
+<div class="controls"><button id="closePlaces" class="sheet-close" type="button" aria-label="Close places panel">×</button><h2 data-i18n="placesTitle">Places on my list</h2>
+<div class="filters" id="filters" aria-label="Place categories"></div><div id="count" class="count" aria-live="polite">Loading locations…</div></div>
+<div class="place-list" id="places"></div>
+</aside>
+<section class="mapwrap" aria-label="Interactive map of Hamburg"><iframe id="map" title="Hamburg map generated with leafmap" src="leafmap-map.html?v=20261115-bakery-focus-2" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+</main>
+<aside class="institute-feature" aria-label="Humorous Hamburg feature"><div class="institute-frame">
+
+<img src="assets/seal.png?v=20261028" onerror="this.onerror=null;this.src='assets/institute_crest.svg'" class="institute-crest" width="260" height="260" alt="Hanseatic Institute crest with three classical columns, laurel wreath and Sentio Taceo Moin motto" loading="lazy">
+<div class="institute-name" data-i18n="stoaInstitute">HANSEATIC INSTITUTE OF APPLIED STOICISM</div>
+<h2 data-i18n="stoaHeadline">EXCESSIVE ENTHUSIASM?</h2>
+<p class="institute-subhead" data-i18n="stoaSubhead">That can be corrected.</p>
+<hr class="institute-rule">
+<p class="institute-copy" data-i18n="stoaCopy">The ancient Stoics knew that we cannot control everything.<br>In Hamburg, we take it one step further:<br>we make sure nobody can tell.</p>
+<p class="institute-course" data-i18n="stoaCourse">OUR 48-HOUR INTENSIVE SEMINAR</p>
+<p class="institute-punchline" data-i18n="stoaPunchline">From “Amazing!!!” to “Yo.”</p>
+<p class="institute-detail" data-i18n="stoaDetail">Reduce spontaneous joy, excitement, and displays of affection to socially acceptable Hanseatic levels. Unnecessary conversation not included.</p>
+<hr class="institute-rule">
+<p class="institute-exam" data-i18n="stoaExam">Final examination: Someone says “I love you.” You reply, “Sure.”</p>
+<p class="institute-motto">SENTIO. TACEO. MOIN.</p>
+<p class="institute-translation" data-i18n="stoaTranslation">I feel. I remain silent. Moin.</p>
+
+</div></aside>
+<section class="institute-shop" id="institute-shop" aria-label="Imaginary institute merchandise shop">
+<div class="shop-heading"><div><div class="eyebrow" data-i18n="shopEyebrow">INSTITUTE MERCHANDISE · EST. 1887</div><h2 data-i18n="shopHeading">The Institute Shop</h2><p data-i18n="shopIntro">Essential equipment for the emotionally understated.</p></div><div class="shop-stamp" data-i18n="shopStamp">NO CHECKOUT<br>NO UNNECESSARY ENTHUSIASM</div></div>
+<div class="shop-grid">
+<article class="shop-card"><div class="shop-art shop-art--shirt shop-art--shirt-photo" role="img" aria-label="Ivory and charcoal Hanseatic Institute T-shirts with antique academic lettering"></div><div class="shop-info"><h3 data-i18n="shopShirtName">Official Institute T-shirt</h3><p data-i18n="shopShirtDesc">Academic credentials not included. Emotional restraint sold separately.</p><div class="shop-bottom"><strong>$299</strong><button type="button" class="shop-button" data-product="shirt" data-i18n="shopButton">Add to imaginary basket</button></div></div></article>
+<article class="shop-card"><div class="shop-art shop-art--mug"><img class="shop-photo" src="assets/mug.png" alt="Ivory Institute coffee mug overlooking Hamburg harbor" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="shop-symbol" hidden aria-hidden="true">☕</div></div><div class="shop-info"><h3 data-i18n="shopMugName">The Unimpressed Coffee Mug</h3><p data-i18n="shopMugDesc">For mornings when even “Moin” seems a bit excessive.</p><div class="shop-bottom"><strong>$149</strong><button type="button" class="shop-button" data-product="mug" data-i18n="shopButton">Add to imaginary basket</button></div></div></article>
+<article class="shop-card"><div class="shop-art shop-art--mug"><img class="shop-photo" src="assets/cup.png" alt="German-style porcelain Institute coffee cup with plain white saucer" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="shop-symbol" hidden aria-hidden="true">☕</div></div><div class="shop-info"><h3 data-i18n="shopCupName">Institute Coffee Cup &amp; Saucer</h3><p data-i18n="shopCupDesc">Proper porcelain. Plain white saucer. Emotional temperature unchanged.</p><div class="shop-bottom"><strong>$189</strong><button type="button" class="shop-button" data-product="cup" data-i18n="shopButton">Add to imaginary basket</button></div></div></article>
+<article class="shop-card"><div class="shop-art shop-art--certificate"><img src="assets/seal.png?v=20261028" onerror="this.onerror=null;this.src='assets/institute_crest.svg'" class="shop-crest" width="165" height="165" alt="Institute academic crest" loading="lazy"><small>INSTITUT · EST. 1887</small></div><div class="shop-info"><h3 data-i18n="shopDiplomaName">Diploma in Applied Indifference</h3><p data-i18n="shopDiplomaDesc">Honorary qualification. No classes, no exams, no detectable joy.</p><div class="shop-bottom"><strong>$1887</strong><button type="button" class="shop-button" data-product="diploma" data-i18n="shopButton">Add to imaginary basket</button></div></div></article>
+</div><p class="shop-message" id="shop-message" role="status" aria-live="polite"></p></section>
+
+<script>
+"use strict";
+const palette={Food:"#eaa45f",Kneipen:"#e05d5a",Cocktails:"#ac8ce3",Sights:"#469a89",Harbor:"#428ec3",Shops:"#b99c50",Bakeries:"#986f4c","Kodak Moments":"#527c9c"};
+let all=[],category=new URLSearchParams(window.location.search).get("category")==="Bakeries"?"Bakeries":"All",term="",language="en";
+const translations={"en":{"edition":"A personal city journal · No. 01","date":"Hamburg · November 2026","title":"Back to <em>Hamburg.</em>","subtitle":"Hamburg is where I began. California is where I've made my home. Returning to one doesn't diminish the other; it merely reminds me that a person can belong to two places, even if only one of them knows how to do shit weather properly.","byline":"A FEW NOTES FROM HOME","placeTotal":"46 places to explore","caption":"Alsterarkaden reflected in the water. Photograph via Flickr (photographer and license unverified).","essayTitle":"In defence of the familiar","essay1":"Tourism has a way of turning a city into a list of approved accomplishments. One is expected to admire the monuments, take the photograph, and move along. I grew up in Hamburg and have spent many years in California; on returning, I find this programme singularly unappealing. Give me the Elbe in shit weather, a street with some age to it, a Fischbrötchen that requires both hands, and a Kneipe where nobody considers a stranger's arrival an event.","essay2":"This map is an argument against the tyranny of the must-see. It includes old restaurants, Barmbek bars, cocktail rooms, secondhand bookshops and fragments of a city's history—some remembered, others still to be investigated. I make no claim that these are Hamburg's finest establishments. The point is to find out for myself, preferably without a queue or an influencer explaining what to feel.","mapEyebrow":"My Hamburg map","mapTitle":"An entirely partial guide to Hamburg","bakeryShortcut":"Show all 11 bakeries","explore":"Explore places","placesTitle":"Places on my list","find":"Find a place","mapNotice":"Made with leafmap · Pins are approximate; check exact directions.","placeholder":"Search restaurants, Kneipen, sights…","loading":"Loading locations…","failed":"Unable to load places. Try refreshing.","count":"places","of":"of","stoaLabel":"Est. 1887","stoaInstitute":"HANSEATIC INSTITUTE OF APPLIED STOICISM","stoaHeadline":"EXCESSIVE ENTHUSIASM?","stoaSubhead":"That can be corrected.","stoaCopy":"The ancient Stoics knew that we cannot control everything.\nIn Hamburg, we take it one step further:\nwe make sure nobody can tell.","stoaCourse":"OUR 48-HOUR INTENSIVE SEMINAR","stoaPunchline":"From “Amazing!!!” to “Yo.”","stoaDetail":"Reduce spontaneous joy, excitement, and displays of affection to socially acceptable Hanseatic levels. Unnecessary conversation not included.","stoaExam":"Final examination: Someone says “I love you.” You reply, “Sure.”","rainAdLabel":"Advertisement","rainAdTitle":"ORIGINAL HAMBURG\nSHIT WEATHER®","rainAdCopy":"93% humidity. 0% enthusiasm.","rainAdPrice":"per damp hour","stoaTranslation":"I feel. I remain silent. Moin.","journalEyebrow":"FIELD NOTES","journalHeading":"Hamburg, without the checklist.","journalCopy":"A personal collection of places, good and bad weather, and corners worth rediscovering.","teaserMapHeading":"Explore Hamburg","teaserMapCopy":"Food, Kneipen, cocktails, the harbor, and a few overlooked streets.","teaserMapLink":"Explore the interactive map ↓","teaserPhotoHeading":"A city worth photographing","teaserPhotoCopy":"27 photographic viewpoints: bridges, Fleete, industrial harbor scenes and historic architecture.","teaserPhotoLink":"Explore Kodak Moments ↓","shopEyebrow":"INSTITUTE MERCHANDISE · EST. 1887","shopHeading":"The Institute Shop","shopIntro":"Essential equipment for the emotionally understated.","shopStamp":"NO CHECKOUT · NO UNNECESSARY ENTHUSIASM","shopShirtName":"Official Institute T-shirt","shopShirtDesc":"Academic credentials not included. Emotional restraint sold separately.","shopMugName":"The Unimpressed Coffee Mug","shopMugDesc":"For mornings when even “Moin” seems a bit excessive.","shopDiplomaName":"Diploma in Applied Indifference","shopDiplomaDesc":"Honorary qualification. No classes, no exams, no detectable joy.","shopButton":"Add to imaginary basket","shopResponse":"Your imaginary order has been received. We will take no further action.","rainShirt":"Schietwetter® T-shirt","rainShirtDesc":"93% humidity. 0% enthusiasm. Now wearable.","tunnelShirt":"Elbtunnel Premium™ T-shirt","tunnelShirtDesc":"Hamburg's most exclusive standstill. Arrival excluded.","shopCupName":"Institute Coffee Cup & Saucer","shopCupDesc":"Proper porcelain. Plain white saucer. Emotional temperature unchanged."},"de":{"edition":"Ein persönliches Hamburg-Journal · Nr. 01","date":"Hamburg · November 2026","title":"Wieder in <em>Hamburg.</em>","subtitle":"In Hamburg hat alles angefangen. In Kalifornien bin ich zu Hause. Das eine schmälert das andere keineswegs – man kann schließlich an zwei Orten Zuhause sein, auch wenn nur einer davon das Schietwetter zur Kunst erhoben hat.","byline":"EIN PAAR NOTIZEN AUS DER HEIMAT","placeTotal":"46 Orte auf meiner Liste","caption":"Alsterarkaden im Spiegel des Wassers. Foto via Flickr (Urheber und Lizenz noch nicht geprüft).","essayTitle":"Eine Verteidigung des Vertrauten","essay1":"Der Tourismus hat die unschöne Angewohnheit, aus einer Stadt eine Liste pflichtgemäßer Leistungen zu machen: Denkmal bestaunen, Foto aufnehmen, weiterziehen. Ich bin in Hamburg aufgewachsen und lebe seit vielen Jahren in Kalifornien. Bei meiner Rückkehr verspüre ich wenig Lust auf dieses Programm. Lieber die Elbe bei Schietwetter, eine Straße mit ein bisschen Geschichte, ein Fischbrötchen, für das man beide Hände braucht, und eine Kneipe, in der mein Auftauchen niemanden sonderlich interessiert.","essay2":"Diese Karte ist ein kleiner Einspruch gegen die Tyrannei der Sehenswürdigkeiten. Traditionslokale, Barmbeker Kneipen, Cocktailbars, Antiquariate und Spuren der Stadtgeschichte stehen darauf – manches aus Erinnerung, anderes noch zu überprüfen. Ich behaupte keineswegs, hier die besten Adressen Hamburgs versammelt zu haben. Das möchte ich selbst herausfinden, möglichst ohne Warteschlange und ohne jemanden, der mir erklärt, was ich dabei empfinden soll.","mapEyebrow":"Meine Hamburg Karte","mapTitle":"Ein entschieden subjektiver Hamburg Guide","bakeryShortcut":"Alle 11 Bäckereien anzeigen","explore":"Orte ansehen","placesTitle":"Meine Liste","find":"Ort suchen","mapNotice":"Mit leafmap erstellt · Markierungen ungefähr; genaue Adresse bitte prüfen.","placeholder":"Restaurant, Kneipe, Museum …","loading":"Orte werden geladen …","failed":"Orte konnten nicht geladen werden. Bitte neu laden.","count":"Orte","of":"von","stoaLabel":"Est. 1887","stoaInstitute":"INSTITUT FÜR ANGEWANDTE HANSEATISCHE STOA","stoaHeadline":"ZU VIEL GEFÜHL?","stoaSubhead":"Das muss nicht sein.","stoaCopy":"Schon die alten Stoiker wussten: Man kann nicht alles kontrollieren. In Hamburg gehen wir einen Schritt weiter. Wir zeigen es auch nicht.","stoaCourse":"UNSER 48-STUNDEN-INTENSIVSEMINAR","stoaPunchline":"Von „Amazing!!!“ zu „Yo.\"","stoaDetail":"Lernen Sie, Freude, Begeisterung und spontane Herzlichkeit auf ein gesellschaftlich vertretbares Minimum zu reduzieren. Unnötige Gespräche sind nicht enthalten.","stoaExam":"Abschlussprüfung: Jemand sagt „Ich liebe dich.“ Sie antworten „Muss ja.\"","rainAdLabel":"Anzeige","rainAdTitle":"ORIGINAL HAMBURGER SCHIETWETTER®","rainAdCopy":"93 % Luftfeuchtigkeit. 0 % Begeisterung.","rainAdPrice":"pro feuchter Stunde","stoaTranslation":"Ich fühle. Ich schweige. Moin.","journalEyebrow":"NOTIZEN","journalHeading":"Hamburg, ohne Pflichtprogramm.","journalCopy":"Eine persönliche Sammlung von Orten, Schietwetter und Ecken, die man neu entdecken kann.","teaserMapHeading":"Hamburg entdecken","teaserMapCopy":"Essen, Kneipen, Cocktails, Hafen und ein paar übersehene Straßen.","teaserMapLink":"Zur interaktiven Karte ↓","teaserPhotoHeading":"Hamburg durch die Linse","teaserPhotoCopy":"27 Fotostandorte: Brücken, Fleete, Industriehafen und historische Architektur.","teaserPhotoLink":"Kodak Moments entdecken ↓","shopEyebrow":"INSTITUTSWAREN · EST. 1887","shopHeading":"Der Institutsladen","shopIntro":"Unverzichtbare Ausstattung für emotional Unauffällige.","shopStamp":"KEINE KASSE · KEINE ÜBERFLÜSSIGE BEGEISTERUNG","shopShirtName":"Offizielles Instituts-T-Shirt","shopShirtDesc":"Akademische Qualifikationen nicht enthalten. Emotionale Zurückhaltung separat erhältlich.","shopMugName":"Die unbeeindruckte Kaffeetasse","shopMugDesc":"Für Morgen, an denen sogar „Moin“ ein bisschen viel ist.","shopDiplomaName":"Diplom in angewandter Gleichgültigkeit","shopDiplomaDesc":"Ehrenabschluss. Kein Unterricht, keine Prüfung, keine erkennbare Freude.","shopButton":"In den imaginären Warenkorb","shopResponse":"Ihre imaginäre Bestellung wurde empfangen. Wir unternehmen nichts weiter.","rainShirt":"Schietwetter® T-Shirt","rainShirtDesc":"93 % Luftfeuchtigkeit. 0 % Begeisterung. Jetzt tragbar.","tunnelShirt":"Elbtunnel Premium™ T-Shirt","tunnelShirtDesc":"Hamburgs exklusivster Stillstand. Ankunft ausgeschlossen.","shopCupName":"Institutstasse mit Untertasse","shopCupDesc":"Echtes Porzellan. Schlichte weiße Untertasse. Emotionale Temperatur unverändert."}};
+const categoryNames={en:{All:"All",Food:"Food",Kneipen:"Kneipen",Cocktails:"Cocktails",Sights:"Sights",Harbor:"Harbor",Shops:"Shops",Bakeries:"Bakeries","Kodak Moments":"Kodak Moments"},de:{All:"Alle",Food:"Essen",Kneipen:"Kneipen",Cocktails:"Cocktails",Sights:"Sehenswertes",Harbor:"Hafen",Shops:"Läden",Bakeries:"Bäckereien","Kodak Moments":"Kodak Moments"}};
+function tr(k){return translations[language][k]}
+const safe=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function route(name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+", Hamburg Germany")}
+function popup(f){const p=f.properties;return '<div class="popup-title">'+safe(p.name)+'</div><div class="popup-meta">'+safe(p.category)+'</div><div class="popup-desc">'+safe(p.description)+'</div><div class="popup-links"><a href="'+route(p.name)+'" target="_blank" rel="noopener noreferrer">Directions ↗</a></div>'}
+function sendMapFilter(){
+ const frame=document.getElementById("map");
+ if(frame && frame.contentWindow)frame.contentWindow.postMessage({type:"hamburg-map-filter",category,term},window.location.origin);
+}
+window.addEventListener("message",event=>{
+ const frame=document.getElementById("map");
+ if(event.origin===window.location.origin && event.source===frame?.contentWindow && event.data && event.data.type==="hamburg-map-ready")sendMapFilter();
+});
+function draw(){
+
+const subset=all.filter(f=>(category==="All"||f.properties.category===category)&&((f.properties.name+" "+f.properties.description+" "+(f.properties.description_de||"")+" "+f.properties.category).toLowerCase().includes(term)));
+subset.sort((a,b)=>a.properties.name.localeCompare(b.properties.name,language==="de"?"de":"en",{sensitivity:"base",ignorePunctuation:true}));
+document.getElementById("count").textContent=subset.length+" "+tr("of")+" "+all.length+" "+tr("count");
+const list=document.getElementById("places");list.replaceChildren();
+subset.forEach(f=>{const p=f.properties;
+
+const b=document.createElement("button");b.className="place";b.type="button";
+const head=document.createElement("strong");head.textContent=p.name;
+const cat=document.createElement("small");cat.textContent=categoryNames[language][p.category]||p.category;
+const desc=document.createElement("span");desc.className="desc";desc.textContent=language==="de"?(p.description_de||p.description):p.description;
+b.append(head,cat,desc);b.addEventListener("click",()=>{
+ const frame=document.getElementById("map");
+ if(frame?.contentWindow)frame.contentWindow.postMessage({type:"hamburg-map-focus",id:p.id},window.location.origin);
+ if(window.matchMedia("(max-width:760px)").matches){
+  setSheet(false);
+  document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
+ }
+});list.append(b);
+});
+sendMapFilter();
+}
+function selectCategory(value){
+ category=value;term="";
+ document.querySelectorAll("#filters .filter").forEach(button=>{
+  const selected=button.dataset.category===value;
+  button.classList.toggle("active",selected);
+  button.setAttribute("aria-pressed",String(selected));
+ });
+ draw();
+}
+function filters(){const el=document.getElementById("filters");["All",...Object.keys(palette)].forEach(v=>{let b=document.createElement("button");b.type="button";b.className="filter"+(v===category?" active":"");b.textContent=categoryNames[language][v];b.dataset.category=v;b.setAttribute("aria-pressed",String(v===category));b.onclick=()=>selectCategory(v);el.append(b)})}
+
+function updateClocks(){
+ const now=new Date();
+ for(const [id,zone] of [["california-clock","America/Los_Angeles"],["hamburg-clock","Europe/Berlin"]]){
+  document.getElementById(id).textContent=new Intl.DateTimeFormat(id==="california-clock"?"en-US":"en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:id==="california-clock"?"h12":"h23"}).format(now);
+ }
+}
+updateClocks();setInterval(updateClocks,15000);
+const weatherText={en:{clear:"Clear",cloudy:"Cloudy",partly:"Partly cloudy",fog:"Fog",rain:"Rain",snow:"Snow",showers:"Showers",storm:"Storms",unavailable:"Weather unavailable",label:"Hamburg",toLabel:"Thousand Oaks"},de:{clear:"Klar",cloudy:"Bewölkt",partly:"Teils wolkig",fog:"Nebel",rain:"Regen",snow:"Schnee",showers:"Schauer",storm:"Gewitter",unavailable:"Wetter nicht verfügbar",label:"Hamburg",toLabel:"Thousand Oaks"}};
+const weatherReadings={hamburg:null,thousandOaks:null};
+function weatherCondition(code){
+ if(code===0)return "clear";if([1,2].includes(code))return "partly";if(code===3)return "cloudy";
+ if([45,48].includes(code))return "fog";if([51,53,55,56,57,61,63,65,66,67].includes(code))return "rain";
+ if([71,73,75,77,85,86].includes(code))return "snow";if([80,81,82].includes(code))return "showers";
+ if(code>=95)return "storm";return "cloudy";
+}
+function renderWeather(){
+ const lang=language==="de"?"de":"en";
+ const icons={clear:"☀",partly:"⛅",cloudy:"☁",fog:"≋",rain:"☂",snow:"❄",showers:"☂",storm:"ϟ"};
+ for(const [key,prefix,label] of [["hamburg","hamburg",weatherText[lang].label],["thousandOaks","thousand-oaks",weatherText[lang].toLabel]]){
+  const reading=weatherReadings[key];
+  document.getElementById(prefix+"-label").textContent=label;
+  document.getElementById(prefix+"-symbol").textContent=reading?(icons[weatherCondition(reading.weather_code)]||"☁"):"☁";
+  document.getElementById(prefix+"-weather").textContent=reading
+   ? Math.round(reading.temperature_2m)+"°C / "+Math.round(reading.temperature_2m*9/5+32)+"°F · "+weatherText[lang][weatherCondition(reading.weather_code)]
+   : weatherText[lang].unavailable;
+ }
+}
+async function fetchWeather(key,latitude,longitude,timezone){
+ try{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+   const params=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),current:"temperature_2m,weather_code",timezone});
+   const response=await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:controller.signal});
+   if(!response.ok)throw new Error("Weather service unavailable");
+   const json=await response.json();
+   if(!json.current||!Number.isFinite(json.current.temperature_2m))throw new Error("Missing current conditions");
+   weatherReadings[key]=json.current;
+  }finally{clearTimeout(timeout)}
+ }catch(e){weatherReadings[key]=null;console.warn(key+" weather:",e)}
+ renderWeather();
+}
+function updateWeather(){
+ fetchWeather("hamburg",53.5511,9.9937,"Europe/Berlin");
+ fetchWeather("thousandOaks",34.1706,-118.8376,"America/Los_Angeles");
+}
+updateWeather();setInterval(updateWeather,15*60*1000);
+
+filters();
+document.getElementById("bakeryShortcut").addEventListener("click",()=>{
+ selectCategory("Bakeries");
+ document.getElementById("hamburg-map").scrollIntoView({behavior:"smooth",block:"start"});
+});
+const glossary={
+ "Fischbrötchen": "Literally ‘fish roll’: a northern German staple—usually pickled herring, but sometimes other fish, served in a crusty bread roll, often with onions and pickles. Best eaten near the harbor.",
+ "Kneipe": "A neighborhood pub or local bar: informal, often unpretentious, and somewhere to linger over a beer rather than make an occasion of it."
+};
+const glossaryPopover=document.createElement("div");glossaryPopover.className="glossary-popover";glossaryPopover.id="glossary-popover";glossaryPopover.setAttribute("role","tooltip");glossaryPopover.hidden=true;document.body.append(glossaryPopover);
+let glossaryActive=null;
+function closeGlossary(){glossaryPopover.hidden=true;if(glossaryActive)glossaryActive.setAttribute("aria-expanded","false");glossaryActive=null}
+function toggleGlossary(button){
+ if(glossaryActive===button&&!glossaryPopover.hidden){closeGlossary();return}
+ closeGlossary();glossaryActive=button;button.setAttribute("aria-expanded","true");
+ const word=button.dataset.glossary;glossaryPopover.replaceChildren();
+ const heading=document.createElement("strong");heading.textContent=word+" — "+(word==="Kneipe"?"pub / local bar":"fish sandwich");
+ const description=document.createElement("span");description.textContent=glossary[word];glossaryPopover.append(heading,description);glossaryPopover.hidden=false;
+ const box=button.getBoundingClientRect();glossaryPopover.style.left=Math.max(16,Math.min(window.scrollX+box.left,window.scrollX+window.innerWidth-glossaryPopover.offsetWidth-16))+"px";
+ glossaryPopover.style.top=(window.scrollY+box.bottom+8)+"px";
+}
+function enhanceEnglishGlossary(){
+ closeGlossary();const essay=document.querySelector('[data-i18n="essay1"]');if(!essay||language!=="en")return;
+ for(const word of Object.keys(glossary)){
+  const walker=document.createTreeWalker(essay,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode())){const index=node.textContent.indexOf(word);if(index<0)continue;
+   const before=node.textContent.slice(0,index),after=node.textContent.slice(index+word.length);
+   const button=document.createElement("button");button.type="button";button.className="glossary-term";button.dataset.glossary=word;button.textContent=word;
+   button.setAttribute("aria-label",word+": show English explanation");button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","glossary-popover");
+   const fragment=document.createDocumentFragment();fragment.append(document.createTextNode(before),button,document.createTextNode(after));node.replaceWith(fragment);break;
+  }
+ }
+}
+document.addEventListener("click",event=>{const button=event.target.closest?.(".glossary-term");if(button){toggleGlossary(button)}else if(!glossaryPopover.contains(event.target)){closeGlossary()}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeGlossary()});
+window.addEventListener("resize",closeGlossary);window.addEventListener("scroll",closeGlossary,{passive:true});
+function switchLanguage(next){
+ language=next;document.documentElement.lang=next;
+ const mapFrame=document.getElementById("map");const desired=next==="de"?"leafmap-map-de.html?v=20261115-bakery-focus-2":"leafmap-map.html?v=20261115-bakery-focus-2";if(mapFrame.getAttribute("src")!==desired)mapFrame.setAttribute("src",desired);
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=tr(el.dataset.i18n)});
+ document.querySelectorAll("[data-i18n-html]").forEach(el=>{if(el.dataset.i18nHtml==="title")el.innerHTML=tr("title")});
+ enhanceEnglishGlossary();
+ document.getElementById("lang-en").setAttribute("aria-pressed",String(next==="en"));
+ document.getElementById("lang-de").setAttribute("aria-pressed",String(next==="de"));
+ document.querySelectorAll(".filter").forEach(el=>{el.textContent=categoryNames[next][el.dataset.category]});
+ if(all.length)draw();else document.getElementById("count").textContent=tr("loading");
+ renderWeather();
+}
+// Apply the initial locale to every translated element before the user clicks a flag.
+switchLanguage(language);
+document.getElementById("lang-en").addEventListener("click",()=>switchLanguage("en"));
+document.getElementById("lang-de").addEventListener("click",()=>switchLanguage("de"));
+const showPlaces=document.getElementById("showPlaces"),closePlaces=document.getElementById("closePlaces"),panel=document.getElementById("placesPanel");
+function setSheet(open){document.body.classList.toggle("sheet-open",open);showPlaces.setAttribute("aria-expanded",String(open));if(open){closePlaces.focus({preventScroll:true})}else{showPlaces.focus({preventScroll:true})}}
+showPlaces.addEventListener("click",()=>setSheet(true));
+closePlaces.addEventListener("click",()=>setSheet(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sheet-open"))setSheet(false)});
+document.getElementById("kodak-jump").addEventListener("click",()=>{if(category!=="Kodak Moments"){document.querySelector('[data-category="Kodak Moments"]')?.click()}});
+document.querySelectorAll(".shop-button").forEach(button=>button.addEventListener("click",()=>{document.getElementById("shop-message").textContent=tr("shopResponse")}));
+fetch("data/hamburg_places.geojson").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(geo=>{all=geo.features.filter(f=>f.geometry?.type==="Point");draw()}).catch(e=>{document.getElementById("count").textContent=tr("failed");console.error(e)});
+</script>
+
+</body></html>
